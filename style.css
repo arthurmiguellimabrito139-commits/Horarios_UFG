@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Configurações Gerais e Cores do Site
+   ========================================================================== */
+* {
+    box-sizing: border-box; /* Garante que os paddings não quebrem as larguras */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; /* Fundo cinza bem claro para destacar a tabela */
+    color: #333;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    width: 100%;
+    max-width: 900px; /* Limita a largura máxima para não esticar demais */
+}
+
+/* Container que envolve a tabela e o botão */
+div {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px; /* Cantos arredondados suaves */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra bem leve nas bordas */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espaço entre a tabela e o botão de salvar */
+    width: 100%;
+    overflow-x: auto; /* Cria a barra de rolagem horizontal se a tabela não couber no celular */
+}
+
+/* ==========================================================================
+   Estilização da Tabela
+   ========================================================================== */
+table {
+    width: 100%;
+    min-width: 650px; /* Impede que a tabela esprema muito no celular */
+    border-collapse: collapse; /* Remove as bordas duplas */
+    margin-bottom: 10px;
+}
+
+/* Cabeçalhos (Dias da semana e título Horários) */
+th {
+    background-color: #004d40; /* Verde escuro institucional da UFG */
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding: 12px 10px;
+    border: none;
+}
+
+/* Canto arredondado no cabeçalho */
+th:first-child {
+    border-top-left-radius: 8px;
+}
+th:last-child {
+    border-top-right-radius: 8px;
+}
+
+/* Linha dos Horários (23M, 45M...) na primeira coluna */
+tr th:first-child {
+    background-color: #00695c; /* Tom de verde ligeiramente diferente para as horas */
+    font-weight: bold;
+    border-top-left-radius: 0;
+    width: 80px; /* Largura fixa para a coluna de horários */
+}
+
+/* Células de Dados (Onde ficam os inputs) */
+td {
+    padding: 8px;
+    border-bottom: 1px solid #e0e0e0; /* Linha divisória sutil */
+    background-color: #fafafa;
+}
+
+/* Efeito zebrado sutil nas linhas */
+tr:nth-child(even) td {
+    background-color: #fdfdfd;
+}
+
+/* ==========================================================================
+   Estilização das Caixas de Texto (Inputs)
+   ========================================================================== */
+.input-materia {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #444;
+    transition: all 0.3s ease; /* Transição suave ao focar */
+    outline: none;
+}
+
+/* Efeito ao clicar para escrever no campo */
+.input-materia:focus {
+    border-color: #009688; /* Borda verde ao focar */
+    box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.15); /* Brilho verde suave */
+    background-color: #fff;
+}
+
+/* ==========================================================================
+   Estilização do Botão de Salvar
+   ========================================================================== */
+#btn-salvar {
+    align-self: flex-end; /* Alinha o botão à direita no computador */
+    background-color: #009688; /* Verde UFG ativo */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Efeitos do Botão */
+#btn-salvar:hover {
+    background-color: #00796b; /* Escurece um pouco ao passar o mouse */
+}
+
+#btn-salvar:active {
+    transform: scale(0.98); /* Efeito de clique físico */
+}
+
+/* ==========================================================================
+   Ajustes para Telas Menores (Celulares)
+   ========================================================================== */
+@media (max-width: 600px) {
+    body {
+        padding: 10px; /* Menos espaço nas bordas da tela */
+    }
+
+    div {
+        padding: 15px; /* Menos espaço interno no container */
+    }
+
+    /* O botão de salvar passa a ocupar a largura toda para ficar mais fácil de tocar */
+    #btn-salvar {
+        align-self: stretch; 
+        text-align: center;
+        padding: 14px;
+    }
+}
